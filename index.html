@@ -1,26 +1,27 @@
 <!DOCTYPE html><html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0a0a0a">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#f4f1ea">
 <title>Sổ Tập</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#0a0a0a;color:#f4f1ea;font:16px/1.4 system-ui,-apple-system,Roboto,sans-serif;padding:14px 12px calc(150px + env(safe-area-inset-bottom))}
-h1{font-size:24px;font-weight:800}h1 b{color:#e50914}.mut{color:#a7a39b;font-size:13px}
-.card{background:#161616;border-radius:14px;padding:14px;margin-top:12px;border-left:4px solid #e50914}
+body{background:#f4f1ea;color:#0a0a0c;font:16px/1.4 system-ui,-apple-system,Roboto,sans-serif;padding:14px 12px calc(150px + env(safe-area-inset-bottom))}
+h1{font-size:26px;font-weight:700}h1 b{font-weight:700}h1:after{content:'';display:block;width:40px;height:4px;border-radius:2px;background:#0a0a0c;margin:4px 0 6px}
+.mut{color:#66635d;font-size:13px}
+.card{background:#fff;border:1px solid #cfcac0;border-radius:20px;padding:16px;margin-top:12px}
 .tabs{display:flex;gap:6px;margin-top:12px;overflow-x:auto}
-button,input,select{font:inherit;color:inherit;border:0;border-radius:10px}
-button{background:#262626;padding:11px 14px;font-weight:700}button.on,button.pri{background:#e50914}.tabs button{flex:1;white-space:nowrap}
-input,select{background:#262626;padding:10px;width:100%;min-width:0;text-align:center}
+button,input,select{font:inherit;color:inherit;border:0;border-radius:14px}
+button{background:#e7e3da;padding:11px 14px;font-weight:700}button.on,button.pri{background:#0a0a0c;color:#f4f1ea}.tabs button{flex:1;white-space:nowrap}
+input,select{background:#efece5;padding:10px;width:100%;min-width:0;text-align:center;font-weight:500}input::placeholder{color:#99958d;font-weight:400}
 .set{display:grid;grid-template-columns:22px 1fr 1fr 48px;gap:8px;margin-top:8px;align-items:center}
-.set.ok input{background:#173a22}.set.ok button{background:#1f8a44}
-.up{display:inline-block;background:#f2b824;color:#000;font-size:12px;font-weight:800;border-radius:6px;padding:2px 7px;margin-top:6px}
-details{margin-top:6px}summary{color:#a7a39b;font-size:13px}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#111;border-top:1px solid #333;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
-nav button{flex:1;background:none;font-size:12px;white-space:nowrap;padding:11px 2px}nav button.on{background:#e50914}
-#timer{position:fixed;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom));background:#f4f1ea;color:#0a0a0a;border-radius:14px;padding:10px 14px;display:none;justify-content:space-between;align-items:center;font-weight:800;font-size:22px}
-#timer button{background:#0a0a0a;color:#f4f1ea;font-size:14px;margin-left:6px}
+.set.ok input{background:#d5ecd9}.set.ok button{background:#0a0a0c;color:#f4f1ea}
+.up{display:inline-block;background:#0a0a0c;color:#f4f1ea;font-size:11px;font-weight:600;border-radius:20px;padding:3px 10px;margin-top:6px}
+details{margin-top:6px}summary{color:#66635d;font-size:13px}
+nav{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));display:flex;background:#0a0a0c;border-radius:22px;padding:6px;gap:4px}
+nav button{flex:1;background:none;color:#f4f1ea;font-size:12px;white-space:nowrap;padding:11px 2px}nav button.on{background:#f4f1ea;color:#0a0a0c}
+#timer{position:fixed;left:8px;right:8px;bottom:calc(80px + env(safe-area-inset-bottom));background:#0a0a0c;color:#f4f1ea;border:2px solid #f4f1ea;border-radius:22px;padding:10px 14px;display:none;justify-content:space-between;align-items:center;font-weight:500;font-size:20px}
+#timer button{background:#f4f1ea;color:#0a0a0c;font-size:14px;margin-left:6px}
 svg{width:100%;height:auto;margin-top:8px}.row{display:flex;gap:8px;margin-top:8px}.row>*{flex:1}
-.ph{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.ph img{width:100%;border-radius:10px;display:block}.hint{color:#f2b824;font-size:14px;margin-top:4px;font-weight:700}label{font-size:13px;color:#a7a39b}
-#warn{background:#f2b824;color:#000;border-radius:10px;padding:10px;margin-bottom:10px;display:none;font-weight:700}
+.ph{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.ph img{width:100%;border-radius:14px;display:block}.hint{font-size:14px;margin-top:6px;font-weight:500;border-left:2px solid #0a0a0c;padding-left:8px}label{font-size:13px;color:#66635d}
+#warn{background:#0a0a0c;color:#f4f1ea;border-radius:14px;padding:10px;margin-bottom:10px;display:none;font-weight:500}
 </style></head><body><div id="warn">Điện thoại đang không cho lưu dữ liệu. Hãy mở app bằng trình duyệt khác, hoặc xuất file sao lưu trước khi đóng.</div><main id="m"></main>
 <div id="timer"><span>Nghỉ <span id="tl"></span></span><span><button data-t="30">+30s</button><button data-t="0">Bỏ qua</button></span></div>
 <nav><button data-v="train">Tập</button><button data-v="hist">Lịch sử</button><button data-v="prog">Tiến bộ</button><button data-v="body">Cơ thể</button><button data-v="set">Cài đặt</button></nav>
@@ -74,7 +75,7 @@ function hist(){
 function chart(pts,label){
  if(!pts.length)return '';const v=pts.map(p=>p.y),lo=Math.min(...v),hi=Math.max(...v),sp=hi-lo||1,n=pts.length;
  const X=i=>n<2?170:20+i*300/(n-1), Y=y=>130-(y-lo)/sp*100;
- return `<div class="card"><b>${label}</b><svg viewBox="0 0 340 160"><polyline fill="none" stroke="#e50914" stroke-width="3" points="${pts.map((p,i)=>X(i)+','+Y(p.y)).join(' ')}"/>${pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.y)}" r="4" fill="#f4f1ea"/>`).join('')}<g fill="#a7a39b" font-size="11"><text x="0" y="14">cao nhất ${hi}</text><text x="0" y="155">${dm(pts[0].d)}</text><text x="340" y="155" text-anchor="end">${dm(pts[n-1].d)}: ${v[n-1]}</text></g></svg></div>`;
+ return `<div class="card"><b>${label}</b><svg viewBox="0 0 340 160"><polyline fill="none" stroke="#0a0a0c" stroke-width="3" points="${pts.map((p,i)=>X(i)+','+Y(p.y)).join(' ')}"/>${pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.y)}" r="5" fill="#0a0a0c"/>`).join('')}<g fill="#66635d" font-size="11"><text x="0" y="14">cao nhất ${hi}</text><text x="0" y="155">${dm(pts[0].d)}</text><text x="340" y="155" text-anchor="end">${dm(pts[n-1].d)}: ${v[n-1]}</text></g></svg></div>`;
 }
 function prog(){
  const all=Object.values(S.plan).flatMap(p=>p.ex.map(e=>({...e,p:p.name})));
