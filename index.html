@@ -58,13 +58,22 @@ function train(){
  let h=`<h1>SỔ <b>TẬP</b></h1><div class="mut">Buổi tiếp theo theo lịch: ${esc(S.plan[ORDER[S.pos%4]].name)}</div><div class="tabs">`+['V','A','B'].map(x=>`<button data-k="${x}" class="${x===k?'on':''}">${{V:'Vai · Tay',A:'Ngực Lưng A',B:'Ngực Lưng B'}[x]}</button>`).join('')+`</div>
  ${stale()?'<div class="card"><b>Đã hơn 7 ngày chưa sao lưu</b><div class="row"><button class="pri" id="exp">Xuất file ngay</button></div></div>':''}
  <div class="row"><input type="date" id="date" value="${d.date}"><input id="bw" inputmode="decimal" placeholder="Cân nặng (kg)" value="${esc(d.bw)}"></div>`;
- p.ex.forEach((e,i)=>{
-  const l=last(e.id), top=num(String(e.reps).split(/[–-]/).pop().split('+')[0]);
+ const SS={v2:'v1',v7:'v6',v9:'v8'};
+ const groups=[];p.ex.forEach(e=>{const g=groups[groups.length-1];g&&g.length===1&&SS[e.id]===g[0].id?g.push(e):groups.push([e])});
+ const info=e=>{const l=last(e.id), top=num(String(e.reps).split(/[–-]/).pop().split('+')[0]);
   const up=l&&l.sets.length>=e.sets&&l.sets.every(s=>num(s.r)>=top);
-  h+=`<div class="card"><b>${i+1}. ${esc(e.name)}</b><div class="mut">${e.sets} × ${esc(e.reps)} · nghỉ ${e.rest}s${e.note?' · '+esc(e.note):''}</div>
-  ${l?`<div class="mut">Lần trước: ${l.sets.map(s=>esc(s.w)+'×'+esc(s.r)).join(' · ')}</div>`:''}${up?'<span class="up">↑ TĂNG TẠ</span>':''}${l?`<div class="hint">${suggest(e,l)}</div>`:''}${e.tip?`<details><summary>Lưu ý kỹ thuật</summary><div class="mut">${esc(e.tip)}</div></details>`:''}`;
-  for(let n=0;n<e.sets;n++){const s=(d.sets[e.id]||[])[n]||{}, ls=l&&l.sets[n]||{};
-   h+=`<div class="set ${s.ok?'ok':''}"><span class="mut">${n+1}</span><input inputmode="decimal" aria-label="kg" data-e="${e.id}" data-n="${n}" data-f="w" placeholder="${esc(ls.w||'kg')}" value="${esc(s.w)}"><input inputmode="numeric" aria-label="rep" data-e="${e.id}" data-n="${n}" data-f="r" placeholder="${esc(ls.r||'rep')}" value="${esc(s.r)}"><button data-ok="${e.id}" data-n="${n}" data-rest="${e.rest}">✓</button></div>`}
+  return `<div class="mut">${e.sets} × ${esc(e.reps)}${e.note?' · '+esc(e.note):''}</div>
+  ${l?`<div class="mut">Lần trước: ${l.sets.map(s=>esc(s.w)+'×'+esc(s.r)).join(' · ')}</div>`:''}${up?'<span class="up">↑ TĂNG TẠ</span>':''}${l?`<div class="hint">${suggest(e,l)}</div>`:''}${e.tip?`<details><summary>Lưu ý kỹ thuật</summary><div class="mut">${esc(e.tip)}</div></details>`:''}`};
+ const row=(e,n,label,rest)=>{const l=last(e.id), s=(d.sets[e.id]||[])[n]||{}, ls=l&&l.sets[n]||{};
+  return `<div class="set ${s.ok?'ok':''}"><span class="mut">${label}</span><input inputmode="decimal" aria-label="kg" data-e="${e.id}" data-n="${n}" data-f="w" placeholder="${esc(ls.w||'kg')}" value="${esc(s.w)}"><input inputmode="numeric" aria-label="rep" data-e="${e.id}" data-n="${n}" data-f="r" placeholder="${esc(ls.r||'rep')}" value="${esc(s.r)}"><button data-ok="${e.id}" data-n="${n}" data-rest="${rest}">✓</button></div>`};
+ groups.forEach((g,i)=>{const [a,b]=g;
+  if(!b){h+=`<div class="card"><b>${i+1}. ${esc(a.name)}</b><div class="mut">Nghỉ ${a.rest}s</div>${info(a)}`;
+   for(let n=0;n<a.sets;n++)h+=row(a,n,n+1,a.rest);}
+  else{const gap=a.id==='v1'?5:0;
+   h+=`<div class="card"><span class="up">SUPERSET</span><div class="mut">${gap?'Nghỉ 5s giữa 2 bài':'Tập liền 2 bài, không nghỉ'} · xong cả cặp nghỉ 90s</div>`+
+    g.map((e,j)=>`<div style="margin-top:8px"><b>${i+1}${'AB'[j]}. ${esc(e.name.replace(' (superset)',''))}</b>${info(e)}</div>`).join('');
+   for(let n=0;n<Math.max(a.sets,b.sets);n++){h+=`<div style="margin-top:12px"><b>Set ${n+1}</b></div>`;
+    if(n<a.sets)h+=row(a,n,'A',gap);if(n<b.sets)h+=row(b,n,'B',90);}}
   h+='</div>'});
  h+='<div class="row"><button class="pri" id="finish">Lưu buổi tập</button></div>';
  $('m').innerHTML=h;$('m').dataset.k=k;
