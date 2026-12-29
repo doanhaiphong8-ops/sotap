@@ -15,14 +15,15 @@ input,select{background:#262626;padding:10px;width:100%;min-width:0;text-align:c
 .up{display:inline-block;background:#f2b824;color:#000;font-size:12px;font-weight:800;border-radius:6px;padding:2px 7px;margin-top:6px}
 details{margin-top:6px}summary{color:#a7a39b;font-size:13px}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#111;border-top:1px solid #333;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
-nav button{flex:1;background:none;font-size:13px}nav button.on{background:#e50914}
+nav button{flex:1;background:none;font-size:12px;white-space:nowrap;padding:11px 2px}nav button.on{background:#e50914}
 #timer{position:fixed;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom));background:#f4f1ea;color:#0a0a0a;border-radius:14px;padding:10px 14px;display:none;justify-content:space-between;align-items:center;font-weight:800;font-size:22px}
 #timer button{background:#0a0a0a;color:#f4f1ea;font-size:14px;margin-left:6px}
 svg{width:100%;height:auto;margin-top:8px}.row{display:flex;gap:8px;margin-top:8px}.row>*{flex:1}
+.ph{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.ph img{width:100%;border-radius:10px;display:block}.hint{color:#f2b824;font-size:14px;margin-top:4px;font-weight:700}label{font-size:13px;color:#a7a39b}
 #warn{background:#f2b824;color:#000;border-radius:10px;padding:10px;margin-bottom:10px;display:none;font-weight:700}
 </style></head><body><div id="warn">Điện thoại đang không cho lưu dữ liệu. Hãy mở app bằng trình duyệt khác, hoặc xuất file sao lưu trước khi đóng.</div><main id="m"></main>
 <div id="timer"><span>Nghỉ <span id="tl"></span></span><span><button data-t="30">+30s</button><button data-t="0">Bỏ qua</button></span></div>
-<nav><button data-v="train">Tập</button><button data-v="hist">Lịch sử</button><button data-v="prog">Tiến bộ</button><button data-v="set">Cài đặt</button></nav>
+<nav><button data-v="train">Tập</button><button data-v="hist">Lịch sử</button><button data-v="prog">Tiến bộ</button><button data-v="body">Cơ thể</button><button data-v="set">Cài đặt</button></nav>
 <script>
 const PLAN={"V": {"name": "Vai · Tay · Bụng", "ex": [{"id": "v0", "name": "Shoulder Press", "sets": 2, "reps": "6–10", "rest": 150, "note": "", "tip": "Siết bụng, lưng tựa ghế. Không ưỡn lưng, không khóa khuỷu mạnh."}, {"id": "v1", "name": "Dang vai (superset)", "sets": 2, "reps": "10+10", "rest": 5, "note": "", "tip": "Chọn tạ để 10 cái dang vai cuối không phải văng người."}, {"id": "v2", "name": "Arnold Press (superset)", "sets": 2, "reps": "10+10", "rest": 90, "note": "", "tip": "Chọn tạ để 10 cái dang vai cuối không phải văng người."}, {"id": "v3", "name": "Rear Delt", "sets": 4, "reps": "12–15", "rest": 90, "note": "", "tip": "Đẩy tay ra xa sang hai bên, không ép bả vai quá mức."}, {"id": "v4", "name": "Y Raise", "sets": 2, "reps": "10–15", "rest": 90, "note": "", "tip": "Nâng chéo thành chữ Y đến ngang đầu. Vai giữ thấp."}, {"id": "v5", "name": "Behind-the-back Raise", "sets": 2, "reps": "12–15", "rest": 90, "note": "", "tip": "Cáp sau lưng, dẫn bằng khuỷu đến ngang vai. Hạ chậm."}, {"id": "v6", "name": "Bicep Curl", "sets": 2, "reps": "8–12", "rest": 90, "note": "", "tip": "Khuỷu cố định sát người. Không lắc thân khi cuốn tạ."}, {"id": "v7", "name": "Tricep Extension", "sets": 2, "reps": "8–12", "rest": 90, "note": "", "tip": "Khuỷu cố định sát người. Không lắc thân khi cuốn tạ."}, {"id": "v8", "name": "Hammer Curl", "sets": 2, "reps": "8–12", "rest": 90, "note": "", "tip": "Hammer giữ cổ tay trung tính. Overhead: khuỷu hướng lên, giãn hết."}, {"id": "v9", "name": "Overhead Extension", "sets": 2, "reps": "8–12", "rest": 90, "note": "", "tip": "Hammer giữ cổ tay trung tính. Overhead: khuỷu hướng lên, giãn hết."}, {"id": "v10", "name": "Ab Crunch", "sets": 2, "reps": "10–15", "rest": 90, "note": "", "tip": "Cuộn xương sườn về xương chậu, thở ra khi gập. Không giật cổ."}]}, "A": {"name": "Chest & Back A", "ex": [{"id": "a0", "name": "Incline Press", "sets": 3, "reps": "8–10", "rest": 90, "note": "Nautilus Leverage", "tip": "Ghế chỉnh để tay cầm ngang ngực trên. Ghim bả vai, không nhún."}, {"id": "a1", "name": "Wide Grip Lat Pulldown", "sets": 3, "reps": "8–10", "rest": 90, "note": "Cáp", "tip": "Ưỡn ngực, kéo khuỷu xuống sườn về ngực trên. Không ngả người lấy đà."}, {"id": "a2", "name": "Incline Fly", "sets": 2, "reps": "10–12", "rest": 90, "note": "Hammer Strength", "tip": "Khuỷu hơi cong cố định. Mở đến khi ngực căng, ép và siết 1 giây."}, {"id": "a3", "name": "Upper Back Row", "sets": 2, "reps": "8–10", "rest": 90, "note": "Smith", "tip": "Kéo về ngực dưới, mở khuỷu khoảng 60°. Siết bả vai 1 giây."}, {"id": "a4", "name": "Chest Press", "sets": 2, "reps": "8–10", "rest": 90, "note": "Nautilus", "tip": "Tay cầm ngang giữa ngực. Cổ tay thẳng, không khóa mạnh khuỷu."}, {"id": "a5", "name": "Single-Arm High Row", "sets": 2, "reps": "8–10", "rest": 90, "note": "Panatta", "tip": "Tay yếu trước. Kéo khuỷu xuống hông, không xoay thân."}, {"id": "a6", "name": "High-to-Low Fly", "sets": 2, "reps": "10–12", "rest": 90, "note": "Panatta Multi-Fly", "tip": "Đẩy tay chéo xuống trước bụng. Người hơi đổ trước, giữ yên thân."}, {"id": "a7", "name": "Low Row", "sets": 2, "reps": "8–10", "rest": 90, "note": "Hammer Strength", "tip": "Ngực tựa đệm, khuỷu sát sườn, kéo về phía hông."}, {"id": "a8", "name": "Decline Press / Dips", "sets": 2, "reps": "8–10", "rest": 90, "note": "Nautilus", "tip": "Vai ghim xuống. Dips: xuống vừa tầm vai chịu được, dừng nếu đau."}, {"id": "a9", "name": "Close MAG Grip Pulldown", "sets": 2, "reps": "8–10", "rest": 90, "note": "Cáp", "tip": "Kéo về ngực trên, để xô giãn hết khi trả tạ."}]}, "B": {"name": "Chest & Back B", "ex": [{"id": "b0", "name": "Smith Row · Upper Back", "sets": 3, "reps": "8–10", "rest": 90, "note": "Panatta", "tip": "Khuỷu hơi mở, kéo và siết bả vai 1 giây. Hạ cho bả vai giãn."}, {"id": "b1", "name": "Incline Press", "sets": 3, "reps": "6–10", "rest": 90, "note": "Nautilus Leverage", "tip": "Ghim bả vai, hạ chậm 2 giây đến ngực trên."}, {"id": "b2", "name": "High Row · Xô", "sets": 2, "reps": "8–12", "rest": 90, "note": "Panatta", "tip": "Dẫn bằng khuỷu, kéo xuống sát sườn. Không nhún vai."}, {"id": "b3", "name": "Chest Press", "sets": 2, "reps": "8–10", "rest": 90, "note": "Nautilus", "tip": "Lưng tựa chắc, chân đạp sàn. Đẩy đều hai tay."}, {"id": "b4", "name": "Shrug · Trap trên", "sets": 2, "reps": "10–15", "rest": 90, "note": "Smith", "tip": "Nhún thẳng lên, giữ 1 giây. Không xoay vai, tay thẳng."}, {"id": "b5", "name": "Incline Fly", "sets": 2, "reps": "10–15", "rest": 90, "note": "Hammer Strength", "tip": "Cảm nhận ngực trên. Không đập tạ, không mở quá tầm vai."}, {"id": "b6", "name": "Low Row · Khuỷu hơi mở", "sets": 2, "reps": "8–12", "rest": 90, "note": "Arsenal", "tip": "Ngực tựa đệm, ép bả vai, không ngửa người."}, {"id": "b7", "name": "Decline Press", "sets": 2, "reps": "6–10", "rest": 90, "note": "Nautilus", "tip": "Đẩy về phía bụng dưới. Không nảy tạ khỏi ngực."}, {"id": "b8", "name": "1-Arm Row · Xô", "sets": 2, "reps": "8–12", "rest": 90, "note": "Một bên", "tip": "Tay kia vịn chắc. Kéo khuỷu về hông, không vặn lưng."}, {"id": "b9", "name": "High-to-Low Fly", "sets": 2, "reps": "10–15", "rest": 90, "note": "Panatta Multi-Fly", "tip": "Ép hai tay xuống dưới, siết ngực dưới 1 giây."}]}}, ORDER=['V','A','V','B'], KEY='sotap1';
 let mem=null, S={plan:PLAN,logs:[],pos:0,draft:null};
@@ -38,17 +39,29 @@ function draft(k){if(!S.draft||S.draft.k!==k)S.draft={k,date:today(),bw:'',sets:
 const last=id=>{for(let i=S.logs.length-1;i>=0;i--){const x=S.logs[i].ex.find(e=>e.id===id);if(x)return x}};
 function render(){
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
- ({train,hist,prog,set:settings})[view]();
+ ({train,hist,prog,body,set:settings})[view]();
 }
+const fmt=n=>String(Math.round(n*100)/100).replace('.',',');
+function suggest(e,l){
+ if(!l||!l.sets.length)return '';
+ const parts=String(e.reps).split('+')[0].split(/[–-]/).map(num), lo=parts[0], hi=parts[parts.length-1];
+ const ws=l.sets.map(s=>num(s.w)).filter(x=>x>0);if(!ws.length)return '';
+ const w=Math.max(...ws), top=l.sets.filter(s=>num(s.w)===w), reps=top.map(s=>num(s.r));
+ if(l.sets.length>=e.sets&&l.sets.every(s=>num(s.r)>=hi))return `Thử ${fmt(w+(w<15?1:2.5))} kg × ${lo} (hoặc nấc tăng nhỏ nhất của máy)`;
+ if(Math.min(...reps)>=hi)return `Giữ ${fmt(w)} kg, đủ ${e.sets} set × ${hi}`;
+ return `Giữ ${fmt(w)} kg, cố ${Math.min(hi,Math.min(...reps)+1)} rep`;
+}
+const stale=()=>S.logs.length+(S.body||[]).length>0&&Date.now()-(S.backup||S.first||0)>7*864e5;
 function train(){
  const k=sel||(S.draft&&S.draft.k)||ORDER[S.pos%4], p=S.plan[k], d=(S.draft&&S.draft.k===k)?S.draft:{date:today(),bw:'',sets:{}};
  let h=`<h1>SỔ <b>TẬP</b></h1><div class="mut">Buổi tiếp theo theo lịch: ${esc(S.plan[ORDER[S.pos%4]].name)}</div><div class="tabs">`+['V','A','B'].map(x=>`<button data-k="${x}" class="${x===k?'on':''}">${{V:'Vai · Tay',A:'Ngực Lưng A',B:'Ngực Lưng B'}[x]}</button>`).join('')+`</div>
+ ${stale()?'<div class="card"><b>Đã hơn 7 ngày chưa sao lưu</b><div class="row"><button class="pri" id="exp">Xuất file ngay</button></div></div>':''}
  <div class="row"><input type="date" id="date" value="${d.date}"><input id="bw" inputmode="decimal" placeholder="Cân nặng (kg)" value="${esc(d.bw)}"></div>`;
  p.ex.forEach((e,i)=>{
   const l=last(e.id), top=num(String(e.reps).split(/[–-]/).pop().split('+')[0]);
   const up=l&&l.sets.length>=e.sets&&l.sets.every(s=>num(s.r)>=top);
   h+=`<div class="card"><b>${i+1}. ${esc(e.name)}</b><div class="mut">${e.sets} × ${esc(e.reps)} · nghỉ ${e.rest}s${e.note?' · '+esc(e.note):''}</div>
-  ${l?`<div class="mut">Lần trước: ${l.sets.map(s=>esc(s.w)+'×'+esc(s.r)).join(' · ')}</div>`:''}${up?'<span class="up">↑ TĂNG TẠ</span>':''}${e.tip?`<details><summary>Lưu ý kỹ thuật</summary><div class="mut">${esc(e.tip)}</div></details>`:''}`;
+  ${l?`<div class="mut">Lần trước: ${l.sets.map(s=>esc(s.w)+'×'+esc(s.r)).join(' · ')}</div>`:''}${up?'<span class="up">↑ TĂNG TẠ</span>':''}${l?`<div class="hint">${suggest(e,l)}</div>`:''}${e.tip?`<details><summary>Lưu ý kỹ thuật</summary><div class="mut">${esc(e.tip)}</div></details>`:''}`;
   for(let n=0;n<e.sets;n++){const s=(d.sets[e.id]||[])[n]||{}, ls=l&&l.sets[n]||{};
    h+=`<div class="set ${s.ok?'ok':''}"><span class="mut">${n+1}</span><input inputmode="decimal" aria-label="kg" data-e="${e.id}" data-n="${n}" data-f="w" placeholder="${esc(ls.w||'kg')}" value="${esc(s.w)}"><input inputmode="numeric" aria-label="rep" data-e="${e.id}" data-n="${n}" data-f="r" placeholder="${esc(ls.r||'rep')}" value="${esc(s.r)}"><button data-ok="${e.id}" data-n="${n}" data-rest="${e.rest}">✓</button></div>`}
   h+='</div>'});
@@ -74,6 +87,44 @@ function prog(){
  $('m').innerHTML=`<h1>Tiến <b>bộ</b></h1><div class="row"><select id="pex">${all.map(e=>`<option value="${e.id}" ${e.id===pex?'selected':''}>${esc(e.name)} (${esc(e.p)})</option>`).join('')}</select></div>`+
  (w.length?chart(w,'Mức tạ nặng nhất (kg)')+chart(vol,'Tổng khối lượng (kg × rep)'):'<div class="card">Bài này chưa có dữ liệu.</div>')+chart(bw,'Cân nặng (kg)');
 }
+const F=[['bw','Cân nặng (kg)'],['sh','Vai (cm)'],['waist','Eo (cm)'],['chest','Ngực (cm)'],['arm','Bắp tay (cm)']];
+let db=null, mphotos=[];
+const idb=()=>db||(db=new Promise((ok,no)=>{const r=indexedDB.open('sotap',1);r.onupgradeneeded=()=>r.result.createObjectStore('p',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}));
+const tx=async(mode,fn)=>{const d=await idb();return new Promise((ok,no)=>{const t=d.transaction('p',mode),q=fn(t.objectStore('p'));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error)})};
+const photos=async()=>{try{return (await tx('readonly',o=>o.getAll())).sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id)}catch(e){return mphotos}};
+let cmp=[null,null];
+async function body(){
+ const list=[...(S.body||[])].sort((a,b)=>a.date.localeCompare(b.date)), P=await photos();if(view!=='body')return;
+ const prev=list[list.length-1]||{};
+ let h=`<h1>Cơ <b>thể</b></h1><div class="mut">Đo buổi sáng, cùng điều kiện, mỗi 1–2 tuần.</div><div class="card"><label>Ngày</label><input type="date" id="mdate" value="${today()}">`+
+ F.map(([k,n])=>`<label>${n}</label><input inputmode="decimal" id="m_${k}" placeholder="${esc(prev[k]||'')}">`).join('')+`<div class="row"><button class="pri" id="msave">Lưu số đo</button></div></div>`;
+ const ratio=list.filter(x=>num(x.sh)>0&&num(x.waist)>0).map(x=>({d:x.date,y:Math.round(num(x.sh)/num(x.waist)*100)/100}));
+ if(ratio.length)h+=chart(ratio,'V-taper (vai ÷ eo)');
+ for(const [k,n] of F)h+=chart(list.filter(x=>num(x[k])>0).map(x=>({d:x.date,y:num(x[k])})),n);
+ if(list.length)h+=`<div class="card"><details><summary>${list.length} lần đo</summary>${list.map((x,i)=>`<div class="row"><span class="mut">${dm(x.date)}: ${F.filter(([k])=>x[k]).map(([k,n])=>n.split(' (')[0]+' '+esc(x[k])).join(' · ')}</span><button data-mdel="${x.id}" style="flex:0">Xóa</button></div>`).join('')}</details></div>`;
+ h+=`<div class="card"><b>Ảnh tiến trình</b><div class="mut">Ảnh chỉ lưu trong máy này. Chụp cùng góc, cùng đèn.</div><div class="row"><button class="pri" id="padd">+ Thêm ảnh</button></div><input type="file" id="pfile" accept="image/*" hidden>`;
+ if(P.length){
+  const a=P.find(p=>p.id===cmp[0])||P[0], b=P.find(p=>p.id===cmp[1])||P[P.length-1];
+  h+=`<div class="ph">${[a,b].map((p,i)=>`<div><select data-cmp="${i}">${P.map((q,n)=>`<option value="${q.id}" ${q.id===p.id?'selected':''}>${dm(q.date)} #${n+1}</option>`).join('')}</select><img src="${esc(p.src)}" alt="Ảnh ${dm(p.date)}"><div class="row"><button data-pdel="${p.id}">Xóa ảnh</button></div></div>`).join('')}</div>`}
+ $('m').innerHTML=h+'</div>';
+}
+async function addPhoto(file){
+ try{const im=await createImageBitmap(file,{imageOrientation:'from-image'}),k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');
+  c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  const p={id:Date.now(),date:today(),src:c.toDataURL('image/jpeg',.82)};
+  await tx('readwrite',o=>o.put(p));cmp[1]=p.id;render()}catch(e){alert('Không lưu được ảnh này.')}
+}
+async function exportData(){
+ const P=await photos(), a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({...S,photos:P})],{type:'application/json'}));a.download='sotap-'+today()+'.json';a.click();
+ S.backup=Date.now();save();if(view==='train')render();
+}
+async function importData(text){
+ try{const d=JSON.parse(text);if(!d.plan||!Array.isArray(d.logs))throw 0;if(!confirm('Thay toàn bộ dữ liệu hiện tại bằng file này?'))return;
+  const P=d.photos;delete d.photos;d.body=d.body||[];
+  if(Array.isArray(P))await tx('readwrite',o=>{o.clear();P.filter(p=>String(p.src).startsWith('data:image/')).forEach(p=>o.put({id:+p.id,date:String(p.date),src:p.src}))});
+  S=d;save();render()}catch(e){alert('File không đúng định dạng.')}
+}
 function settings(){
  let h='<h1>Cài <b>đặt</b></h1><div class="card"><b>Sao lưu dữ liệu</b><div class="mut">Nên xuất file mỗi tuần, phòng khi mất máy hoặc xóa dữ liệu trình duyệt.</div><div class="row"><button class="pri" id="exp">Xuất file</button><button id="imp">Nhập file</button></div><input type="file" id="file" accept=".json,application/json" hidden></div>';
  for(const [k,p] of Object.entries(S.plan)){h+=`<div class="card"><b>${esc(p.name)}</b>`+p.ex.map((e,i)=>`<div class="row"><button data-edit="${k}" data-i="${i}" style="text-align:left">${esc(e.name)} · ${e.sets}×${esc(e.reps)}</button></div>`).join('')+`<div class="row"><button data-add="${k}">+ Thêm bài</button></div></div>`}
@@ -96,7 +147,9 @@ document.addEventListener('input',ev=>{const t=ev.target;
  if(t.id==='bw'||t.id==='date'){draft($('m').dataset.k)[t.id]=t.value;save()}});
 document.addEventListener('change',ev=>{const t=ev.target;
  if(t.id==='pex'){pex=t.value;render()}
- if(t.id==='file'&&t.files[0])t.files[0].text().then(x=>{try{const d=JSON.parse(x);if(!d.plan||!Array.isArray(d.logs))throw 0;if(confirm('Thay toàn bộ dữ liệu hiện tại bằng file này?')){S=d;save();render()}}catch(e){alert('File không đúng định dạng.')}})});
+ if(t.id==='file'&&t.files[0]){t.files[0].text().then(importData);t.value=''}
+ if(t.id==='pfile'&&t.files[0])addPhoto(t.files[0]);
+ if(t.dataset.cmp!==undefined){const im=[...document.querySelectorAll('[data-cmp]')];cmp=im.map(x=>+x.value);render()}});
 document.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;const D=t.dataset;
  if(D.v){view=D.v;render();scrollTo(0,0)}
  else if(D.t!==undefined){+D.t?timer(Math.max(0,Math.ceil((end-Date.now())/1000))+ +D.t):timer(0)}
@@ -116,8 +169,14 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t
  else if(D.edit)edit(D.edit,+D.i);
  else if(D.add)edit(D.add,null);
  else if(t.id==='imp')$('file').click();
- else if(t.id==='exp'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='sotap-'+today()+'.json';a.click()}
+ else if(t.id==='exp')exportData();
+ else if(t.id==='msave'){const x={id:Date.now(),date:$('mdate').value||today()};let n=0;for(const [k] of F){const v=$('m_'+k).value.trim();if(v){if(!(num(v)>0)){alert('Số đo không hợp lệ.');return}x[k]=v;n++}}
+  if(!n){alert('Chưa nhập số đo nào.');return}(S.body=S.body||[]).push(x);save();render()}
+ else if(D.mdel){if(confirm('Xóa lần đo này?')){S.body=S.body.filter(x=>x.id!==+D.mdel);save();render()}}
+ else if(t.id==='padd')$('pfile').click();
+ else if(D.pdel){if(confirm('Xóa ảnh này?'))tx('readwrite',o=>o.delete(+D.pdel)).then(render)}
 });
+if(!S.first){S.first=Date.now();save()}S.body=S.body||[];
 render();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 navigator.storage&&navigator.storage.persist&&navigator.storage.persist();
